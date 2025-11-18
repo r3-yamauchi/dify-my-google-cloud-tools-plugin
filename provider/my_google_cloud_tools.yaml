@@ -1,0 +1,67 @@
+# where: my_google_cloud_tools/provider/my_google_cloud_tools.yaml
+# what: Google Cloud Tools provider 定義
+# why: Dify へ公開するツール群/資格情報スキーマを宣言する
+identity:
+  author: r3-yamauchi
+  name: my_google_cloud_tools
+  label:
+    en_US: Google Cloud Tools
+    ja_JP: Google Cloud Tools
+    zh_Hans: Google Cloud Tools
+  description:
+    en_US: A focused toolset for operating Google Cloud Storage buckets and objects.
+    ja_JP: Google Cloud Storage バケット/オブジェクト操作に特化したツール集です。
+    zh_Hans: 专注于操作 GCS bucket 与 object 的工具。
+  icon: icon.svg
+  tags:
+    - productivity
+    - utilities
+credentials_schema:
+  - name: gcp_service_account
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    type: secret-input
+    required: false
+    description:
+      en_US: Paste the JSON key exported from Google Cloud Console.
+      ja_JP: Google Cloud Console から取得した Service Account JSON キーを貼り付けてください。
+  - name: default_project_id
+    label:
+      en_US: Project ID (optional)
+      ja_JP: プロジェクト ID (任意)
+    type: text-input
+    required: false
+    description:
+      en_US: Optional project ID if missing in the Service Account JSON.
+      ja_JP: Service Account に project_id が含まれない場合の補完値。
+  - name: default_bucket
+    label:
+      en_US: Bucket Name (optional)
+      ja_JP: バケット名 (任意)
+    type: text-input
+    required: false
+    description:
+      en_US: Bucket used when a tool-specific bucket is not provided.
+      ja_JP: ツール引数で上書きされない場合に利用するバケット名。
+  - name: default_location
+    label:
+      en_US: Location (optional)
+      ja_JP: ロケーション (任意)
+    type: text-input
+    required: false
+    description:
+      en_US: "Example: Tokyo region `asia-northeast1`; when blank, bucket creation falls back to US."
+      ja_JP: "例: 東京リージョン asia-northeast1。空の場合はバケット作成時に US が使用されます。"
+tools:
+  - tools/gcs_list_buckets.yaml
+  - tools/gcs_list_objects.yaml
+  - tools/gcs_read_object.yaml
+  - tools/gcs_create_bucket.yaml
+  - tools/gcs_download_object.yaml
+  - tools/gcs_upload_object.yaml
+  - tools/gcs_delete_object.yaml
+  - tools/gcs_generate_signed_url.yaml
+extra:
+  python:
+    source: provider/my_google_cloud_tools.py

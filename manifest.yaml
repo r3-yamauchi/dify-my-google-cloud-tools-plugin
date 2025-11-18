@@ -1,0 +1,44 @@
+# where: my_google_cloud_tools/manifest.yaml
+# what: Google Cloud Tools plugin manifest
+# why: Dify に GCS ツールプラグインを登録するメタデータ定義
+version: 0.0.1
+type: plugin
+author: r3-yamauchi
+name: my_google_cloud_tools
+label:
+  en_US: Google Cloud Tools
+  ja_JP: Google Cloud Tools
+  zh_Hans: Google Cloud Tools
+description:
+  en_US: Tools that operate Google Cloud Storage buckets and objects.
+  ja_JP: Google Cloud Storage バケットやオブジェクトを扱うツール集。
+  zh_Hans: 一组用于操作 Google Cloud Storage 的工具。
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    endpoint:
+      enabled: true
+    app:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/my_google_cloud_tools.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.9.0
+created_at: 2025-11-18T00:00:00+09:00
+privacy: PRIVACY.md
+verified: false

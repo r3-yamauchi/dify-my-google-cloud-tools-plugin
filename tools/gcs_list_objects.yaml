@@ -1,0 +1,70 @@
+# where: my_google_cloud_tools/tools/gcs_list_objects.yaml
+# what: GCS バケット一覧取得ツール定義
+# why: Dify から GCS list objects エンドポイントを呼び出せるようにする
+identity:
+  name: gcs_list_objects
+  author: r3-yamauchi
+  label:
+    en_US: GCS List Objects
+    ja_JP: GCS オブジェクト一覧
+description:
+  human:
+    en_US: List recent objects in a Google Cloud Storage bucket.
+    ja_JP: 指定した Google Cloud Storage バケット内のオブジェクトを一覧表示します。
+  llm: Use this tool to inspect which objects exist in a bucket.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Paste a service account key to override provider credentials when needed.
+      ja_JP: 必要に応じてプロバイダー設定を上書きするための Service Account JSON。
+    form: form
+  - name: bucket_name
+    type: string
+    required: false
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Leave empty to use the provider default bucket.
+      ja_JP: 未入力の場合はプロバイダーの default_bucket を利用します。
+    form: form
+  - name: prefix
+    type: string
+    required: false
+    label:
+      en_US: Prefix Filter
+      ja_JP: プレフィックス
+    human_description:
+      en_US: Optional prefix to filter objects (e.g. folder path).
+      ja_JP: フォルダ相当のパスで絞り込みたい場合に指定します。
+    form: form
+  - name: max_results
+    type: number
+    required: false
+    label:
+      en_US: Max Results
+      ja_JP: 最大取得件数
+    human_description:
+      en_US: Number of objects to return (1-1000, default 50).
+      ja_JP: 取得する件数 (1〜1000、既定値 50)。
+    default: 50
+    form: form
+  - name: include_metadata
+    type: boolean
+    required: false
+    label:
+      en_US: Include Metadata
+      ja_JP: メタデータを含める
+    human_description:
+      en_US: Return storage class, hashes, and content type for each object.
+      ja_JP: ストレージクラスやハッシュなどの詳細情報も含めます。
+    default: false
+    form: form
+extra:
+  python:
+    source: tools/gcs_list_objects.py

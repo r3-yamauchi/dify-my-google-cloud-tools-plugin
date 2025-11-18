@@ -1,0 +1,94 @@
+# where: my_google_cloud_tools/tools/gcs_generate_signed_url.yaml
+# what: GCS 署名付き URL ツール定義
+# why: Dify ワークフローで一時的なアクセス URL を発行する
+identity:
+  name: gcs_generate_signed_url
+  author: r3-yamauchi
+  label:
+    en_US: GCS Signed URL
+    ja_JP: GCS 署名付き URL
+description:
+  human:
+    en_US: Generate a V4 signed URL for an object in Google Cloud Storage.
+    ja_JP: GCS オブジェクトに対して V4 署名付き URL を生成します。
+  llm: Create a temporary download or upload link for gs://bucket/object.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Use this to override provider credentials when generating the signed URL.
+      ja_JP: 署名付き URL 生成でプロバイダー設定を上書きしたい場合の Service Account JSON。
+    form: form
+  - name: bucket_name
+    type: string
+    required: false
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Uses the provider bucket setting when blank.
+      ja_JP: 空の場合はプロバイダー設定のバケットが使用されます。
+    form: form
+  - name: object_name
+    type: string
+    required: true
+    label:
+      en_US: Object Name
+      ja_JP: オブジェクト名
+    human_description:
+      en_US: Path of the object to sign.
+      ja_JP: 署名対象のオブジェクトパス。
+    llm_description: Provide the object path to sign within the bucket.
+    form: llm
+  - name: http_method
+    type: select
+    required: false
+    label:
+      en_US: HTTP Method
+      ja_JP: HTTP メソッド
+    human_description:
+      en_US: Choose GET/PUT/HEAD depending on how the URL will be used.
+      ja_JP: URL の利用用途に合わせて GET/PUT/HEAD を選択します。
+    default: GET
+    options:
+      - value: GET
+        label:
+          en_US: GET
+          ja_JP: GET
+      - value: PUT
+        label:
+          en_US: PUT
+          ja_JP: PUT
+      - value: HEAD
+        label:
+          en_US: HEAD
+          ja_JP: HEAD
+    form: form
+  - name: content_type
+    type: string
+    required: false
+    label:
+      en_US: Content Type (PUT only)
+      ja_JP: Content-Type (PUT 時)
+    human_description:
+      en_US: Optional MIME type required when uploading via signed URL.
+      ja_JP: 署名付き URL で PUT する際に必要となる Content-Type。
+    form: form
+  - name: expires_in
+    type: number
+    required: false
+    label:
+      en_US: Expiry (seconds)
+      ja_JP: 有効期限 (秒)
+    human_description:
+      en_US: Between 60 and 604800 seconds (default 3600).
+      ja_JP: 60〜604800 秒の間で指定。既定は 3600 秒。
+    default: 3600
+    form: form
+extra:
+  python:
+    source: tools/gcs_generate_signed_url.py

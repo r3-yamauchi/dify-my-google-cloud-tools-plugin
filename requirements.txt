@@ -1,0 +1,5 @@
+# where: my_google_cloud_tools/requirements.txt
+# what: GCS ツールプラグインの依存関係
+# why: プラグイン実装に必要な最小ライブラリを明示する
+dify_plugin>=0.5.1,<0.6.0
+google-cloud-storage>=2.18.0,<3.0.0

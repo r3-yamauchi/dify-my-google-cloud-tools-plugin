@@ -1,0 +1,59 @@
+# where: my_google_cloud_tools/tools/gcs_download_object.yaml
+# what: GCS オブジェクトダウンロードツール定義
+# why: GCS からファイルを取得して Dify blob メッセージとして返す
+identity:
+  name: gcs_download_object
+  author: r3-yamauchi
+  label:
+    en_US: GCS Download Object
+    ja_JP: GCS オブジェクトダウンロード
+description:
+  human:
+    en_US: Download a Google Cloud Storage object as a binary file.
+    ja_JP: GCS 上のオブジェクトをバイナリファイルとして取得します。
+  llm: Fetch the bytes stored at gs://bucket/object and return a file blob.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Paste the service account key to use for this download when different from provider credentials.
+      ja_JP: プロバイダー設定と異なる資格情報でダウンロードしたい場合に Service Account JSON を入力します。
+    form: form
+  - name: bucket_name
+    type: string
+    required: false
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Uses the bucket from provider settings when left empty.
+      ja_JP: 空の場合はプロバイダー設定のバケットが利用されます。
+    form: form
+  - name: object_name
+    type: string
+    required: true
+    label:
+      en_US: Object Name
+      ja_JP: オブジェクト名
+    human_description:
+      en_US: Path of the object to download inside the bucket.
+      ja_JP: ダウンロードしたいオブジェクトのパス。
+    llm_description: Provide the gs:// bucket path you need to download.
+    form: llm
+  - name: output_filename
+    type: string
+    required: false
+    label:
+      en_US: Output Filename
+      ja_JP: 出力ファイル名
+    human_description:
+      en_US: Optional override for the filename shown in Dify.
+      ja_JP: Dify 上で表示したいファイル名を任意で指定できます。
+    form: form
+extra:
+  python:
+    source: tools/gcs_download_object.py

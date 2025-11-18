@@ -1,0 +1,111 @@
+# where: my_google_cloud_tools/tools/gcs_upload_object.yaml
+# what: GCS アップロードツール定義
+# why: Dify から GCS への書き込みを安全に行う
+identity:
+  name: gcs_upload_object
+  author: r3-yamauchi
+  label:
+    en_US: GCS Upload Object
+    ja_JP: GCS オブジェクト保存
+description:
+  human:
+    en_US: Upload a workflow file or text snippet into Google Cloud Storage.
+    ja_JP: ワークフロー内のファイルやテキストを GCS にアップロードします。
+  llm: Store provided binary/text into a bucket and return the gs:// URI.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Provide the service account key to override provider-level credentials for this upload.
+      ja_JP: このアップロードで使用する Service Account JSON。プロバイダー設定を上書きする場合に入力。
+    form: form
+  - name: bucket_name
+    type: string
+    required: false
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Uses the bucket configured on the provider when empty.
+      ja_JP: 空の場合はプロバイダー設定のバケットが使用されます。
+    form: form
+  - name: object_name
+    type: string
+    required: false
+    label:
+      en_US: Object Name
+      ja_JP: オブジェクト名
+    human_description:
+      en_US: Optional path (auto-generated when empty).
+      ja_JP: 省略時はファイル名または自動生成のキーを使用します。
+    form: form
+  - name: input_file
+    type: file
+    required: false
+    label:
+      en_US: Input File
+      ja_JP: 入力ファイル
+    human_description:
+      en_US: Use to upload binary assets.
+      ja_JP: バイナリ資産をアップロードする場合に選択します。
+    form: form
+  - name: text_content
+    type: string
+    required: false
+    label:
+      en_US: Text Content
+      ja_JP: テキスト本文
+    human_description:
+      en_US: Provide plain text when no file is supplied.
+      ja_JP: ファイルがない場合にテキストとしてアップロードしたい内容。
+    llm_description: Text body to store in the object when no file is supplied.
+    form: llm
+  - name: text_encoding
+    type: string
+    required: false
+    label:
+      en_US: Text Encoding
+      ja_JP: テキストエンコード
+    human_description:
+      en_US: Defaults to UTF-8 when text_content is used.
+      ja_JP: text_content 利用時のエンコーディング (既定 UTF-8)。
+    form: form
+  - name: content_type
+    type: string
+    required: false
+    label:
+      en_US: Content Type
+      ja_JP: コンテンツタイプ
+    human_description:
+      en_US: Override MIME type sent to GCS.
+      ja_JP: GCS に登録する Content-Type を明示的に指定します。
+    form: form
+  - name: generate_signed_url
+    type: boolean
+    required: false
+    label:
+      en_US: Generate Signed URL
+      ja_JP: 署名付き URL を生成
+    human_description:
+      en_US: Returns a temporary read-only URL after upload.
+      ja_JP: アップロード完了後に署名付き URL を返します。
+    default: false
+    form: form
+  - name: presign_expiry
+    type: number
+    required: false
+    label:
+      en_US: Signed URL Expiry (seconds)
+      ja_JP: 署名付き URL 有効期限 (秒)
+    human_description:
+      en_US: Between 60 and 604800 seconds (7 days).
+      ja_JP: 60〜604800 秒 (最大 7 日) の範囲で指定。
+    default: 3600
+    form: form
+extra:
+  python:
+    source: tools/gcs_upload_object.py

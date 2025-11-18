@@ -1,0 +1,84 @@
+# where: my_google_cloud_tools/tools/gcs_create_bucket.yaml
+# what: GCS バケット作成ツール定義
+# why: Dify からバケットを新規作成する
+identity:
+  name: gcs_create_bucket
+  author: r3-yamauchi
+  label:
+    en_US: GCS Create Bucket
+    ja_JP: GCS バケット作成
+description:
+  human:
+    en_US: Create a new Google Cloud Storage bucket with the desired location and storage class.
+    ja_JP: 希望するロケーションやストレージクラスで GCS バケットを作成します。
+  llm: Provision a fresh GCS bucket so subsequent tools can upload objects.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Provide the service account key used to create the bucket when not stored at provider level.
+      ja_JP: プロバイダー設定に無い場合はここに Service Account JSON を入力してバケット作成に利用します。
+    form: form
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Must be globally unique and follow GCS naming rules.
+      ja_JP: グローバルで一意の名前を指定してください。
+    llm_description: Provide the exact bucket name to create (lowercase, numbers, hyphen only).
+    form: form
+  - name: location
+    type: string
+    required: false
+    label:
+      en_US: Location (region or multi-region)
+      ja_JP: ロケーション
+    human_description:
+      en_US: "Example: Tokyo region `asia-northeast1`; blank uses provider settings or falls back to US."
+      ja_JP: "例: 東京リージョン asia-northeast1。空の場合はプロバイダー設定があればそれを、無ければ US を使用します。"
+    form: form
+  - name: storage_class
+    type: select
+    required: false
+    label:
+      en_US: Storage Class
+      ja_JP: ストレージクラス
+    human_description:
+      en_US: Choose STANDARD, NEARLINE, COLDLINE, or ARCHIVE.
+      ja_JP: STANDARD / NEARLINE / COLDLINE / ARCHIVE から選択。
+    default: STANDARD
+    options:
+      - value: STANDARD
+        label:
+          en_US: STANDARD
+      - value: NEARLINE
+        label:
+          en_US: NEARLINE
+      - value: COLDLINE
+        label:
+          en_US: COLDLINE
+      - value: ARCHIVE
+        label:
+          en_US: ARCHIVE
+    form: form
+  - name: uniform_bucket_level_access
+    type: boolean
+    required: false
+    label:
+      en_US: Enable Uniform Bucket-Level Access
+      ja_JP: Uniform Bucket-Level Access を有効化
+    human_description:
+      en_US: Enforce IAM-only access control (recommended). Default true.
+      ja_JP: IAM ベースのアクセス制御のみに統一します (推奨)。
+    default: true
+    form: form
+extra:
+  python:
+    source: tools/gcs_create_bucket.py

@@ -1,0 +1,79 @@
+# where: my_google_cloud_tools/tools/gcs_read_object.yaml
+# what: GCS オブジェクト読み取りツール定義
+# why: Dify から GCS オブジェクト内容を取得できるようにする
+identity:
+  name: gcs_read_object
+  author: r3-yamauchi
+  label:
+    en_US: GCS Read Object
+    ja_JP: GCS オブジェクト取得
+description:
+  human:
+    en_US: Download the content of a Google Cloud Storage object.
+    ja_JP: GCS オブジェクトの内容をテキストまたは Base64 で取得します。
+  llm: Fetch the bytes stored at gs://bucket/object.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Provide a service account key when the provider credential is absent.
+      ja_JP: プロバイダーで資格情報を設定していない場合に Service Account JSON を入力します。
+    form: form
+  - name: bucket_name
+    type: string
+    required: false
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Uses the provider bucket setting when omitted.
+      ja_JP: 未入力の場合はプロバイダー設定のバケットを利用します。
+    form: form
+  - name: object_name
+    type: string
+    required: true
+    label:
+      en_US: Object Name
+      ja_JP: オブジェクト名
+    human_description:
+      en_US: Path of the object inside the bucket.
+      ja_JP: "バケット内のパス (例: folder/data.json)。"
+    llm_description: The path of the object you want to read inside the bucket.
+    form: llm
+  - name: output_format
+    type: select
+    required: false
+    label:
+      en_US: Output Format
+      ja_JP: 出力形式
+    human_description:
+      en_US: Choose text (UTF-8) or base64 encoded bytes.
+      ja_JP: UTF-8 テキストとして返すか、Base64 エンコードしたバイナリを返すかを選択します。
+    default: text
+    options:
+      - value: text
+        label:
+          en_US: Text
+          ja_JP: テキスト
+      - value: base64
+        label:
+          en_US: Base64
+          ja_JP: Base64
+    form: form
+  - name: text_encoding
+    type: string
+    required: false
+    label:
+      en_US: Text Encoding
+      ja_JP: テキストエンコーディング
+    human_description:
+      en_US: Used only when output format is text (default UTF-8).
+      ja_JP: 出力形式がテキストの場合のみ使用 (既定 UTF-8)。
+    form: form
+extra:
+  python:
+    source: tools/gcs_read_object.py

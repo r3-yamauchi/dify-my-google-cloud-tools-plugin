@@ -1,0 +1,49 @@
+# where: my_google_cloud_tools/tools/gcs_delete_object.yaml
+# what: GCS オブジェクト削除ツール定義
+# why: Dify から不要ファイルを削除できるようにする
+identity:
+  name: gcs_delete_object
+  author: r3-yamauchi
+  label:
+    en_US: GCS Delete Object
+    ja_JP: GCS オブジェクト削除
+description:
+  human:
+    en_US: Remove an object from Google Cloud Storage.
+    ja_JP: 指定した GCS オブジェクトを削除します。
+  llm: Delete the file at gs://bucket/object.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Supply the service account key to delete objects when provider credentials are absent.
+      ja_JP: プロバイダー資格情報が無い場合にここで Service Account JSON を指定して削除します。
+    form: form
+  - name: bucket_name
+    type: string
+    required: false
+    label:
+      en_US: Bucket Name
+      ja_JP: バケット名
+    human_description:
+      en_US: Uses the provider bucket setting when omitted.
+      ja_JP: 未入力の場合はプロバイダー設定のバケットを利用します。
+    form: form
+  - name: object_name
+    type: string
+    required: true
+    label:
+      en_US: Object Name
+      ja_JP: オブジェクト名
+    human_description:
+      en_US: Path of the object to delete inside the bucket.
+      ja_JP: 削除したいオブジェクトのバケット内パス。
+    llm_description: Provide the object path you want to delete in the bucket.
+    form: llm
+extra:
+  python:
+    source: tools/gcs_delete_object.py

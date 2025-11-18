@@ -1,0 +1,60 @@
+# where: my_google_cloud_tools/tools/gcs_list_buckets.yaml
+# what: GCS バケット一覧取得ツール定義
+# why: 利用可能なバケットを確認する
+identity:
+  name: gcs_list_buckets
+  author: r3-yamauchi
+  label:
+    en_US: GCS List Buckets
+    ja_JP: GCS バケット一覧
+description:
+  human:
+    en_US: List buckets available in the configured Google Cloud project.
+    ja_JP: 指定プロジェクト内の GCS バケットを一覧表示します。
+  llm: Enumerate buckets so you can decide where to upload or read data.
+parameters:
+  - name: service_account_json
+    type: string
+    required: false
+    label:
+      en_US: Service Account JSON
+      ja_JP: Service Account JSON
+    human_description:
+      en_US: Paste a service account key when you want to override the provider setting.
+      ja_JP: プロバイダー設定を上書きしたい場合に Service Account JSON を貼り付けます。
+    form: form
+  - name: project_id
+    type: string
+    required: false
+    label:
+      en_US: Project ID
+      ja_JP: プロジェクト ID
+    human_description:
+      en_US: Uses the project from provider settings or the Service Account when left blank.
+      ja_JP: 空の場合はプロバイダー設定または Service Account の project_id を利用します。
+    form: form
+  - name: max_results
+    type: number
+    required: false
+    label:
+      en_US: Max Results
+      ja_JP: 最大件数
+    human_description:
+      en_US: Limit how many buckets to return (1-500, default 50).
+      ja_JP: 返却するバケット数 (1〜500、既定 50)。
+    default: 50
+    form: form
+  - name: show_locations
+    type: boolean
+    required: false
+    label:
+      en_US: Include Location Info
+      ja_JP: ロケーション情報を含める
+    human_description:
+      en_US: When true, each bucket entry includes its region/multi-region.
+      ja_JP: true にすると各バケットにロケーション情報を付与します。
+    default: true
+    form: form
+extra:
+  python:
+    source: tools/gcs_list_buckets.py

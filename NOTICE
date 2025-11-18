@@ -1,0 +1,8 @@
+Google Cloud Tools plugin
+Copyright (c) 2025 r3-yamauchi
+
+This product includes software developed by LangGenius, Inc.
+Derived from:
+- https://github.com/langgenius/dify-official-plugins/tree/main/tools/aws (version 0.0.15).
+- https://github.com/langgenius/dify-official-plugins/tree/main/datasources/google_cloud_storage (version 0.2.6).
+Licensed under the Apache License, Version 2.0.
